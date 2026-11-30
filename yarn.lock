@@ -5576,6 +5576,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@livekit/track-processors@patch:@livekit/track-processors@npm%3A0.8.3#~/.yarn/patches/@livekit-track-processors-npm-0.8.3-243313c4d2.patch":
+  version: 0.8.3
+  resolution: "@livekit/track-processors@patch:@livekit/track-processors@npm%3A0.8.3#~/.yarn/patches/@livekit-track-processors-npm-0.8.3-243313c4d2.patch::version=0.8.3&hash=19c157"
+  dependencies:
+    "@mediapipe/tasks-vision": "npm:0.10.14"
+  peerDependencies:
+    "@types/dom-mediacapture-transform": ^0.1.9
+    livekit-client: ^1.12.0 || ^2.1.0
+  checksum: 10/df3255a954092521ed4556c3f5408e27ef60e735d3502f8d42f7f5d50247d9e71e0104cca1bea795289edb39e5ccd82f365d078d6dd7275737401e69a4ef1a55
+  languageName: node
+  linkType: hard
+
 "@manypkg/find-root@npm:^1.1.0":
   version: 1.1.0
   resolution: "@manypkg/find-root@npm:1.1.0"
