@@ -476,6 +476,15 @@
 		"negativeMargins": 0,
 		"displayContents": 0
 	},
+	"Stepper/Stepper.styles.scss": {
+		"rules": 5,
+		"nested": 3,
+		"combinators": 0,
+		"important": 0,
+		"specificityBumps": 0,
+		"negativeMargins": 0,
+		"displayContents": 0
+	},
 	"Tabs/Tabs.styles.scss": {
 		"rules": 2,
 		"nested": 1,
