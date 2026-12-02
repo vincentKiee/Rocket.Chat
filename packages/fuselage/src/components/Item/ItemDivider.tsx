@@ -1,7 +1,10 @@
+import { styled, View } from '@tamagui/web';
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 
-import type { ItemInset } from './types';
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { prependClassName } from '../../helpers/prependClassName';
+import type { TamaguiSpreadProps } from './tamaguiCompat';
+import type { ItemInset } from './types';
 
 export type ItemDividerProps = {
 	/**
@@ -16,19 +19,30 @@ export type ItemDividerProps = {
 } & Omit<AllHTMLAttributes<HTMLElement>, 'is'> &
 	RefAttributes<HTMLElement>;
 
+const StyledItemDivider = styled(View, {
+	render: 'div',
+	height: 1,
+});
+
 /**
  * The divider between groups, menu sections, or a header and its rows.
  */
-const ItemDivider = ({ is: Tag = 'div', inset = 'none', className, ...props }: ItemDividerProps) => (
-	<Tag
-		{...props}
-		className={cx(
-			cxx('rcx-item-divider')({
-				[`inset-${inset}`]: inset !== 'none',
-			}),
-			className,
+const ItemDivider = ({ is: Tag = 'div', inset = 'none', className, children, ...props }: ItemDividerProps) => (
+	<StyledItemDivider
+		{...(props as TamaguiSpreadProps)}
+		{...(typeof Tag === 'string' && Tag !== 'div' && { tag: Tag })}
+		className={prependClassName(
+			cx(
+				cxx('rcx-item-divider')({
+					[`inset-${inset}`]: inset !== 'none',
+				}),
+				className,
+			),
+			'rcx-box rcx-box--full',
 		)}
-	/>
+	>
+		{children}
+	</StyledItemDivider>
 );
 
 export default ItemDivider;

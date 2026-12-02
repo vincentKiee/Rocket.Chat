@@ -1,6 +1,9 @@
+import { isWeb, styled, View } from '@tamagui/web';
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { prependClassName } from '../../helpers/prependClassName';
+import type { TamaguiSpreadProps } from './tamaguiCompat';
 
 export type ItemActionsProps = {
 	is?: ElementType;
@@ -12,14 +15,29 @@ export type ItemActionsProps = {
 } & Omit<AllHTMLAttributes<HTMLElement>, 'is'> &
 	RefAttributes<HTMLElement>;
 
+const StyledItemActions = styled(View, {
+	render: 'div',
+	flexDirection: 'row',
+	alignItems: 'center',
+	flexShrink: 0,
+});
+
+const StyledActionsInner = styled(View, {
+	render: 'div',
+});
+
 /**
  * The trailing buttons, icon buttons or menu trigger of an `Item` or `ItemGroupHeader`.
  * Placed as a direct child it spans every row; placed inside an `ItemRow` it only takes space from that row.
  */
 const ItemActions = ({ is: Tag = 'div', reveal = 'always', className, children, ...props }: ItemActionsProps) => (
-	<Tag {...props} className={cx(cxx('rcx-item__actions')({ 'reveal-hover': reveal === 'hover' }), className)}>
-		{reveal === 'hover' ? <div className='rcx-item__actions-inner'>{children}</div> : children}
-	</Tag>
+	<StyledItemActions
+		{...(props as TamaguiSpreadProps)}
+		{...(typeof Tag === 'string' && Tag !== 'div' && { tag: Tag })}
+		className={prependClassName(cx(cxx('rcx-item__actions')({ 'reveal-hover': reveal === 'hover' }), className), 'rcx-box rcx-box--full')}
+	>
+		{isWeb && reveal === 'hover' ? <StyledActionsInner className='rcx-item__actions-inner'>{children}</StyledActionsInner> : children}
+	</StyledItemActions>
 );
 
 export default ItemActions;

@@ -1,7 +1,10 @@
+import { isWeb, styled, View } from '@tamagui/web';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, RefAttributes } from 'react';
 
-import { useItemContext } from './ItemContext';
 import { cx } from '../../helpers/composeClassNames';
+import { prependClassName } from '../../helpers/prependClassName';
+import { useItemContext } from './ItemContext';
+import type { TamaguiSpreadProps } from './tamaguiCompat';
 
 type ItemLinkAnchorProps = {
 	is?: 'a';
@@ -16,6 +19,14 @@ type ItemLinkButtonProps = {
 
 export type ItemLinkProps = ItemLinkAnchorProps | ItemLinkButtonProps;
 
+const StyledItemLinkAnchor = styled(View, {
+	render: 'a',
+});
+
+const StyledItemLinkButton = styled(View, {
+	render: 'button',
+});
+
 /**
  * The primary target of an `Item`. It covers the whole row, so actions sit beside it instead of inside it.
  */
@@ -25,17 +36,30 @@ const ItemLink = (props: ItemLinkProps) => {
 	const ariaDescribedBy = [props['aria-describedby'], ...descriptionIds].filter(Boolean).join(' ') || undefined;
 
 	if (props.is === 'button') {
-		const { is: _is, className, type = 'button', ...rest } = props;
+		const { is: _is, className, type, children, ...rest } = props;
 
-		return <button {...rest} type={type} aria-describedby={ariaDescribedBy} className={cx('rcx-item__link', className)} />;
+		return (
+			<StyledItemLinkButton
+				{...(rest as TamaguiSpreadProps)}
+				{...(isWeb && { type: type ?? 'button' })}
+				aria-describedby={ariaDescribedBy}
+				className={prependClassName(cx('rcx-item__link', className), 'rcx-box rcx-box--full')}
+			>
+				{children}
+			</StyledItemLinkButton>
+		);
 	}
 
 	const { is: _is, className, children, ...rest } = props;
 
 	return (
-		<a {...rest} aria-describedby={ariaDescribedBy} className={cx('rcx-item__link', className)}>
+		<StyledItemLinkAnchor
+			{...(rest as TamaguiSpreadProps)}
+			aria-describedby={ariaDescribedBy}
+			className={prependClassName(cx('rcx-item__link', className), 'rcx-box rcx-box--full')}
+		>
 			{children}
-		</a>
+		</StyledItemLinkAnchor>
 	);
 };
 

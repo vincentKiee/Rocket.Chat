@@ -1,9 +1,12 @@
+import { styled, View } from '@tamagui/web';
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 import { useMemo } from 'react';
 
-import { ItemGroupContext } from './ItemGroupContext';
-import { useIdRegistry } from './useIdRegistry';
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { prependClassName } from '../../helpers/prependClassName';
+import { ItemGroupContext } from './ItemGroupContext';
+import type { TamaguiSpreadProps } from './tamaguiCompat';
+import { useIdRegistry } from './useIdRegistry';
 
 export type ItemGroupProps = {
 	/**
@@ -34,6 +37,11 @@ export type ItemGroupProps = {
 } & Omit<AllHTMLAttributes<HTMLElement>, 'is'> &
 	RefAttributes<HTMLElement>;
 
+const StyledItemGroup = styled(View, {
+	render: 'div',
+	flexDirection: 'column',
+});
+
 /**
  * A list of `Item` rows. An `ItemGroupTitle` inside it labels the group, and its width drives the narrow layout.
  */
@@ -57,22 +65,26 @@ const ItemGroup = ({
 
 	return (
 		<ItemGroupContext.Provider value={contextValue}>
-			<Tag
+			<StyledItemGroup
 				aria-labelledby={ariaLabelledBy}
-				{...props}
-				className={cx(
-					cxx('rcx-item-group')({
-						'dragging': !!dragging,
-						'drop-target': dropTarget ?? false,
-						'drop': dropIndicator ?? false,
-						'drop-disabled': !!dropDisabled,
-						'dropped': !!dropped,
-					}),
-					className,
+				{...(props as TamaguiSpreadProps)}
+				{...(typeof Tag === 'string' && Tag !== 'div' && { tag: Tag })}
+				className={prependClassName(
+					cx(
+						cxx('rcx-item-group')({
+							'dragging': !!dragging,
+							'drop-target': dropTarget ?? false,
+							'drop': dropIndicator ?? false,
+							'drop-disabled': !!dropDisabled,
+							'dropped': !!dropped,
+						}),
+						className,
+					),
+					'rcx-box rcx-box--full',
 				)}
 			>
 				{children}
-			</Tag>
+			</StyledItemGroup>
 		</ItemGroupContext.Provider>
 	);
 };

@@ -1,8 +1,11 @@
+import { styled, Text } from '@tamagui/web';
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 import { useEffect, useId } from 'react';
 
-import { useItemGroupContext } from './ItemGroupContext';
 import { cx } from '../../helpers/composeClassNames';
+import { prependClassName } from '../../helpers/prependClassName';
+import { useItemGroupContext } from './ItemGroupContext';
+import type { TamaguiSpreadProps } from './tamaguiCompat';
 
 export type ItemGroupTitleProps = {
 	/**
@@ -11,6 +14,15 @@ export type ItemGroupTitleProps = {
 	is?: ElementType;
 } & Omit<AllHTMLAttributes<HTMLElement>, 'is'> &
 	RefAttributes<HTMLElement>;
+
+const StyledItemGroupTitle = styled(Text, {
+	render: 'div',
+	fontFamily: '$body',
+	fontSize: '$fontScale.c2.fontSize',
+	lineHeight: '$fontScale.c2.lineHeight',
+	fontWeight: '$fontScale.c2.fontWeight',
+	letterSpacing: '$fontScale.c2.letterSpacing',
+});
 
 /**
  * The text of an `ItemGroupHeader`. Inside an `ItemGroup`, it becomes the group's accessible name.
@@ -22,7 +34,15 @@ const ItemGroupTitle = ({ is: Tag = 'div', id: propId, className, type, ...props
 
 	useEffect(() => registerTitle(id), [id, registerTitle]);
 
-	return <Tag {...props} type={Tag === 'button' ? (type ?? 'button') : type} id={id} className={cx('rcx-item-group-title', className)} />;
+	return (
+		<StyledItemGroupTitle
+			{...(props as TamaguiSpreadProps)}
+			{...(typeof Tag === 'string' && Tag !== 'div' && { tag: Tag })}
+			{...(Tag === 'button' && { type: type ?? 'button' })}
+			id={id}
+			className={prependClassName(cx('rcx-item-group-title', className), 'rcx-box rcx-box--full')}
+		/>
+	);
 };
 
 export default ItemGroupTitle;
