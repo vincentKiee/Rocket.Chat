@@ -1,6 +1,7 @@
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 
 import { cx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type ItemContentProps = {
 	is?: ElementType;
@@ -10,8 +11,8 @@ export type ItemContentProps = {
 /**
  * The flexible, truncating column that holds the title and description, or one `ItemRow` per line.
  */
-const ItemContent = ({ is: Tag = 'div', className, ...props }: ItemContentProps) => (
-	<Tag {...props} className={cx('rcx-item__content', className)} />
+const ItemContent = ({ is = 'div', className, ...props }: ItemContentProps) => (
+	<Box is={is} {...props} className={cx('rcx-item__content', className)} />
 );
 
 export default ItemContent;

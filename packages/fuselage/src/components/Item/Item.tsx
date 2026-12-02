@@ -1,6 +1,7 @@
 import type { AllHTMLAttributes, ElementType, MouseEvent, RefAttributes } from 'react';
 import { useMemo } from 'react';
 
+import { Box } from '../Box';
 import { ItemContext } from './ItemContext';
 import type { ItemInset } from './types';
 import { useIdRegistry } from './useIdRegistry';
@@ -146,7 +147,8 @@ const Item = ({
 
 	return (
 		<ItemContext.Provider value={contextValue}>
-			<Tag
+			<Box
+				is={Tag}
 				{...props}
 				aria-labelledby={ariaLabelledBy}
 				aria-describedby={ariaDescribedBy}
@@ -179,7 +181,7 @@ const Item = ({
 				onClick={handleClick}
 			>
 				{children}
-			</Tag>
+			</Box>
 		</ItemContext.Provider>
 	);
 };

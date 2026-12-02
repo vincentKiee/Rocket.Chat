@@ -1,6 +1,7 @@
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 
 import { cx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type ItemRowProps = {
 	is?: ElementType;
@@ -10,6 +11,6 @@ export type ItemRowProps = {
 /**
  * A horizontal line inside `ItemContent`, such as a title with a timestamp or a description with a badge.
  */
-const ItemRow = ({ is: Tag = 'div', className, ...props }: ItemRowProps) => <Tag {...props} className={cx('rcx-item__row', className)} />;
+const ItemRow = ({ is = 'div', className, ...props }: ItemRowProps) => <Box is={is} {...props} className={cx('rcx-item__row', className)} />;
 
 export default ItemRow;

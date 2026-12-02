@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react';
 
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type MessageBodyProps = HTMLAttributes<HTMLDivElement> & {
 	/**
@@ -10,7 +11,7 @@ export type MessageBodyProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 const MessageBody = ({ clamp, className, ...props }: MessageBodyProps) => (
-	<div {...props} className={cx(cxx('rcx-message-body')({ clamp: !!clamp }), className)} />
+	<Box is='div' {...props} className={cx(cxx('rcx-message-body')({ clamp: !!clamp }), className)} />
 );
 
 export default MessageBody;

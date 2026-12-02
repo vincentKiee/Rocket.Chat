@@ -1,11 +1,12 @@
 import type { HTMLAttributes } from 'react';
 
 import { cx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type MessageUsernameProps = HTMLAttributes<HTMLSpanElement>;
 
 const MessageUsername = ({ className, ...props }: MessageUsernameProps) => (
-	<span {...props} className={cx('rcx-message-header__username', className)} />
+	<Box is='span' {...props} className={cx('rcx-message-header__username', className)} />
 );
 
 export default MessageUsername;

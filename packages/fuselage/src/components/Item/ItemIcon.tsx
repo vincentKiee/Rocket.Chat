@@ -3,6 +3,7 @@ import { useEffect, useId } from 'react';
 
 import { useItemContext } from './ItemContext';
 import { cx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type ItemIconProps = {
 	is?: ElementType;
@@ -32,7 +33,7 @@ const ItemIcon = ({ is: Tag = 'div', label, id: propId, className, ...props }: I
 
 	const a11yProps = label ? { 'role': 'img', 'aria-label': label } : { 'aria-hidden': true };
 
-	return <Tag {...a11yProps} {...props} id={id} className={cx('rcx-item__icon', className)} />;
+	return <Box is={Tag} {...a11yProps} {...props} id={id} className={cx('rcx-item__icon', className)} />;
 };
 
 export default ItemIcon;

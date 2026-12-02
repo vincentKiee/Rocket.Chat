@@ -1,6 +1,7 @@
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type ItemMetaProps = {
 	is?: ElementType;
@@ -14,8 +15,8 @@ export type ItemMetaProps = {
 /**
  * Short trailing text, such as a timestamp, count or file size. It never truncates unless `truncate` is set.
  */
-const ItemMeta = ({ is: Tag = 'div', truncate, className, ...props }: ItemMetaProps) => (
-	<Tag {...props} className={cx(cxx('rcx-item__meta')({ truncate: !!truncate }), className)} />
+const ItemMeta = ({ is = 'div', truncate, className, ...props }: ItemMetaProps) => (
+	<Box is={is} {...props} className={cx(cxx('rcx-item__meta')({ truncate: !!truncate }), className)} />
 );
 
 export default ItemMeta;

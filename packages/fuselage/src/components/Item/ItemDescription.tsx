@@ -1,6 +1,7 @@
 import type { AllHTMLAttributes, ElementType, RefAttributes } from 'react';
 
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type ItemDescriptionProps = {
 	is?: ElementType;
@@ -24,10 +25,11 @@ export type ItemDescriptionProps = {
  * The secondary line of an `Item`, such as a last message preview or a username.
  */
 const ItemDescription = ({ is, inline, truncate = true, size = 'default', className, ...props }: ItemDescriptionProps) => {
-	const Tag = is ?? (inline ? 'span' : 'div');
+	const tag = is ?? (inline ? 'span' : 'div');
 
 	return (
-		<Tag
+		<Box
+			is={tag}
 			{...props}
 			className={cx(cxx('rcx-item__description')({ inline: !!inline, wrap: !truncate, large: size === 'large' }), className)}
 		/>

@@ -3,6 +3,7 @@ import { useEffect, useId } from 'react';
 
 import { useItemContext } from './ItemContext';
 import { cx, cxx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 
 export type ItemTitleProps = {
 	is?: ElementType;
@@ -23,7 +24,7 @@ const ItemTitle = ({ is: Tag = 'div', id: propId, truncate = true, className, ..
 
 	useEffect(() => registerTitle(id), [id, registerTitle]);
 
-	return <Tag {...props} id={id} className={cx(cxx('rcx-item__title')({ wrap: !truncate }), className)} />;
+	return <Box is={Tag} {...props} id={id} className={cx(cxx('rcx-item__title')({ wrap: !truncate }), className)} />;
 };
 
 export default ItemTitle;
