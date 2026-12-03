@@ -62,6 +62,13 @@ import {
 	TableCell,
 	Tabs,
 	TabsItem,
+	Card,
+	CardBody,
+	CardCol,
+	CardControls,
+	CardHeader,
+	CardRow,
+	CardTitle,
 } from '@rocket.chat/fuselage';
 
 import { parse, type Root } from '@rocket.chat/message-parser';
@@ -214,7 +221,7 @@ const markupSamples = [
 
 
 const sharingPlan: { status: string; label: string; detail: string }[] = [
-	{ status: '✅', label: 'Fuselage 78%', detail: '7 native twins, 18 Tamagui, 21 Box-path, 22 web-only' },
+	{ status: '✅', label: 'Fuselage 79%', detail: '7 native twins, 18 Tamagui, 22 Box-path, 21 web-only' },
 	{ status: '✅', label: 'UiKit 100%', detail: 'NativeSurfaceRenderer: 55 methods — every block/element type. Server-dependent (video_conf, server selects) render as placeholders' },
 	{ status: '✅', label: 'Gazzodown 95%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler/tables/inline images. Only KaTeX missing' },
 	{ status: '✅', label: 'Box.native.tsx', detail: 'View/Text/Pressable/TextInput/Image + a(Linking)/code(mono)/img(RN Image)' },
@@ -628,6 +635,34 @@ export function Content() {
 						</TabsItem>
 					))}
 				</Tabs>
+			</Cell>
+			<Cell name='Card vertical'>
+				<Card>
+					<CardHeader>
+						<CardTitle>Marketplace App</CardTitle>
+					</CardHeader>
+					<CardBody>
+						A sample card with header, body, and controls.
+					</CardBody>
+					<CardControls>
+						<Button variant='secondary'>Details</Button>
+						<Button variant='primary'>Install</Button>
+					</CardControls>
+				</Card>
+			</Cell>
+			<Cell name='Card horizontal'>
+				<Card horizontal>
+					<CardCol>
+						<CardRow>
+							<CardHeader>
+								<CardTitle variant='h5'>Horizontal Card</CardTitle>
+							</CardHeader>
+						</CardRow>
+					</CardCol>
+					<CardControls>
+						<Button variant='secondary'>Action</Button>
+					</CardControls>
+				</Card>
 			</Cell>
 		</>
 	);
