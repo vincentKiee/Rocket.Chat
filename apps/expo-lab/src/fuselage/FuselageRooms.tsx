@@ -1,5 +1,14 @@
 import { FlatList, Pressable, Text as RNText, View } from 'react-native';
-import { Icon, Tag } from '@rocket.chat/fuselage';
+import {
+	SidebarItem,
+	SidebarItemAvatarWrapper,
+	SidebarItemBadge,
+	SidebarItemCol,
+	SidebarItemIcon,
+	SidebarItemRow,
+	SidebarItemTimestamp,
+	SidebarItemTitle,
+} from '@rocket.chat/fuselage';
 
 import { AppAvatar } from '../AppAvatar';
 import { roomAvatarUrl, type RoomItem } from '../api';
@@ -16,23 +25,19 @@ const headerBtnText = { fontSize: 14, fontWeight: '500' as const, color: '#2f343
 
 function RoomRow({ item, session, onOpen }: { item: RoomItem; session: Session; onOpen: (room: RoomItem) => void }) {
 	return (
-		<Pressable
-			onPress={() => onOpen(item)}
-			style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8 }}
-		>
-			<AppAvatar url={roomAvatarUrl(session, item)} />
-			<Icon name={roomIcon[item.t]} size='x16' />
-			<RNText style={{ fontSize: 15, flexShrink: 1, fontWeight: item.unread > 0 ? '700' : '400' }} numberOfLines={1}>
-				{item.title}
-			</RNText>
-			<View style={{ flex: 1 }} />
-			{item.t === 'p' && <Tag>private</Tag>}
-			{item.unread > 0 && (
-				<View style={{ backgroundColor: '#1D74F5', borderRadius: 10, minWidth: 20, paddingHorizontal: 6, alignItems: 'center' }}>
-					<RNText style={{ color: '#fff', fontSize: 12, fontWeight: '700' }}>{item.unread}</RNText>
-				</View>
-			)}
-		</Pressable>
+		<SidebarItem is='div' onClick={() => onOpen(item)} highlighted={item.unread > 0}>
+			<SidebarItemAvatarWrapper>
+				<AppAvatar url={roomAvatarUrl(session, item)} />
+			</SidebarItemAvatarWrapper>
+			<SidebarItemIcon icon={roomIcon[item.t]} />
+			<SidebarItemCol>
+				<SidebarItemRow>
+					<SidebarItemTitle unread={item.unread > 0}>{item.title}</SidebarItemTitle>
+					<SidebarItemTimestamp>{''}</SidebarItemTimestamp>
+				</SidebarItemRow>
+			</SidebarItemCol>
+			{item.unread > 0 && <SidebarItemBadge variant='primary'>{item.unread}</SidebarItemBadge>}
+		</SidebarItem>
 	);
 }
 
