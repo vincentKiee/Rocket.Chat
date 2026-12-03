@@ -72,6 +72,40 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'carousel',
+		blocks: [
+			{
+				type: 'carousel',
+				appId,
+				blockId: 'car1',
+				elements: [
+					{
+						type: 'card',
+						title: plain('Rocket.Chat'),
+						subtitle: plain('Open source team chat'),
+						body: plain('The leading open source team chat software solution.'),
+						hero_image: { image_url: logo, alt_text: 'RC logo' },
+						actions: [button('visit', 'Visit', 'primary')],
+					},
+					{
+						type: 'card',
+						title: plain('Marketplace'),
+						subtitle: plain('Apps and integrations'),
+						body: plain('Extend your workspace with apps from our marketplace.'),
+						icon: { image_url: logo, alt_text: 'icon' },
+						actions: [button('browse', 'Browse')],
+					},
+					{
+						type: 'card',
+						title: plain('Community'),
+						body: plain('Join 12M+ users across 150+ countries.'),
+						actions: [button('join', 'Join', 'primary'), button('docs', 'Docs')],
+					},
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'video block',
 		blocks: [
 			{

@@ -194,6 +194,7 @@ const markupSamples = [
 	'😀',
 	'[Rocket.Chat](https://rocket.chat) link test',
 	'inline `code` and **bold `code`**',
+	'![Logo](https://open.rocket.chat/images/logo/android-chrome-192x192.png)',
 ];
 
 
