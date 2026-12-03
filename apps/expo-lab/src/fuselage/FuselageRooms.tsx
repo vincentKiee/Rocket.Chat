@@ -25,7 +25,7 @@ const headerBtnText = { fontSize: 14, fontWeight: '500' as const, color: '#2f343
 
 function RoomRow({ item, session, onOpen }: { item: RoomItem; session: Session; onOpen: (room: RoomItem) => void }) {
 	return (
-		<SidebarItem is='div' onClick={() => onOpen(item)} highlighted={item.unread > 0}>
+		<SidebarItem is='div' onPress={() => onOpen(item)} highlighted={item.unread > 0}>
 			<SidebarItemAvatarWrapper>
 				<AppAvatar url={roomAvatarUrl(session, item)} />
 			</SidebarItemAvatarWrapper>
