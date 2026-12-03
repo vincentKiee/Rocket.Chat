@@ -48,6 +48,20 @@ import {
 	Tag,
 	ToggleSwitch,
 	Box,
+	Divider,
+	ProgressBar,
+	RadioButton,
+	Skeleton,
+	Throbber,
+	StatusBullet,
+	CodeSnippet,
+	Table,
+	TableHead,
+	TableBody,
+	TableRow,
+	TableCell,
+	Tabs,
+	TabsItem,
 } from '@rocket.chat/fuselage';
 
 import { parse, type Root } from '@rocket.chat/message-parser';
@@ -236,6 +250,8 @@ export function Content() {
 	const [sidebar, setSidebar] = useState(0);
 	const [checked, setChecked] = useState(false);
 	const [toggled, setToggled] = useState(true);
+	const [radio, setRadio] = useState(0);
+	const [tab, setTab] = useState(0);
 
 	return (
 		<>
@@ -543,6 +559,75 @@ export function Content() {
 						</FieldRow>
 					</Field>
 				</View>
+			</Cell>
+			<Cell name='Divider'>
+				<Divider />
+			</Cell>
+			<Cell name='ProgressBar 25 / 65 / 100'>
+				<View style={{ gap: 8, width: '100%' }}>
+					<ProgressBar percentage={25} />
+					<ProgressBar percentage={65} />
+					<ProgressBar percentage={100} />
+				</View>
+			</Cell>
+			<Cell name={`RadioButton (selected: ${radio})`}>
+				<View style={{ flexDirection: 'row', gap: 12 }}>
+					{[0, 1, 2].map((i) => (
+						<RadioButton key={i} checked={radio === i} onChange={() => setRadio(i)} />
+					))}
+				</View>
+			</Cell>
+			<Cell name='Skeleton rect / circle'>
+				<View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+					<Skeleton variant='rect' width={200} height={16} />
+					<Skeleton variant='circle' width={36} height={36} />
+				</View>
+			</Cell>
+			<Cell name='Throbber'>
+				<Throbber />
+			</Cell>
+			<Cell name='StatusBullet online / busy / away / offline'>
+				<View style={{ flexDirection: 'row', gap: 12 }}>
+					<StatusBullet status='online' />
+					<StatusBullet status='busy' />
+					<StatusBullet status='away' />
+					<StatusBullet status='offline' />
+				</View>
+			</Cell>
+			<Cell name='CodeSnippet'>
+				<CodeSnippet>{'const x = 42;'}</CodeSnippet>
+			</Cell>
+			<Cell name='Table'>
+				<Table>
+					<TableHead>
+						<TableRow>
+							<TableCell>Name</TableCell>
+							<TableCell>Role</TableCell>
+							<TableCell>Status</TableCell>
+						</TableRow>
+					</TableHead>
+					<TableBody>
+						<TableRow>
+							<TableCell>Ada</TableCell>
+							<TableCell>Admin</TableCell>
+							<TableCell>Online</TableCell>
+						</TableRow>
+						<TableRow>
+							<TableCell>Linus</TableCell>
+							<TableCell>User</TableCell>
+							<TableCell>Away</TableCell>
+						</TableRow>
+					</TableBody>
+				</Table>
+			</Cell>
+			<Cell name={`Tabs (active: ${tab})`}>
+				<Tabs>
+					{['One', 'Two', 'Three'].map((label, i) => (
+						<TabsItem key={label} selected={tab === i} onClick={() => setTab(i)}>
+							{label}
+						</TabsItem>
+					))}
+				</Tabs>
 			</Cell>
 		</>
 	);
