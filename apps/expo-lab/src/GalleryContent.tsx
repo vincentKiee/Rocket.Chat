@@ -37,10 +37,16 @@ import {
 	NavBarSection,
 	PasswordInput,
 	SidebarItem,
+	SidebarItemAvatarWrapper,
+	SidebarItemBadge,
 	SidebarItemContent,
+	SidebarItemIcon,
+	SidebarItemRow,
+	SidebarItemTimestamp,
 	SidebarItemTitle,
 	Tag,
 	ToggleSwitch,
+	Box,
 } from '@rocket.chat/fuselage';
 
 import { parse, type Root } from '@rocket.chat/message-parser';
@@ -193,7 +199,7 @@ const markupSamples = [
 
 const sharingPlan: { status: string; label: string; detail: string }[] = [
 	{ status: '✅', label: 'Fuselage 76%', detail: '7 native twins, 18 Tamagui, 21 Box-path, 22 web-only' },
-	{ status: '✅', label: 'UiKit 70%', detail: 'index.native.ts + NativeSurfaceRenderer; Section/Header/Divider/Actions/Context/Image/Markdown/Button work' },
+	{ status: '✅', label: 'UiKit 75%', detail: 'NativeSurfaceRenderer + askConfirmation + VideoBlock + Image; Section/Header/Divider/Actions/Context/Markdown/Button work' },
 	{ status: '✅', label: 'Gazzodown 90%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler' },
 	{ status: '✅', label: 'Box.native.tsx', detail: 'View/Text/Pressable/TextInput/Image + a(Linking)/code(mono)/img(RN Image)' },
 	{ status: '✅', label: 'CheckBox/ToggleSwitch/InputBox', detail: '.native.tsx twins with tokens and a11y' },
@@ -411,10 +417,48 @@ export function Content() {
 					<ItemMeta>12:34</ItemMeta>
 				</Item>
 			</Cell>
-			<Cell name='SidebarItem row' presses={sidebar}>
-				<SidebarItem onPress={() => setSidebar((n) => n + 1)}>
+			<Cell name='Sidebar — channel list' presses={sidebar} column bleed>
+				<SidebarItem selected onPress={() => setSidebar((n) => n + 1)}>
+					<SidebarItemAvatarWrapper>
+						<AppAvatar url={mockAvatar('general')} size='x24' />
+					</SidebarItemAvatarWrapper>
+					<SidebarItemIcon icon='hash' />
 					<SidebarItemContent>
-						<SidebarItemTitle>random</SidebarItemTitle>
+						<SidebarItemRow>
+							<SidebarItemTitle>general</SidebarItemTitle>
+							<SidebarItemTimestamp>12:34</SidebarItemTimestamp>
+						</SidebarItemRow>
+					</SidebarItemContent>
+					<SidebarItemBadge variant='primary'>3</SidebarItemBadge>
+				</SidebarItem>
+				<SidebarItem onPress={() => setSidebar((n) => n + 1)}>
+					<SidebarItemIcon icon='lock' />
+					<SidebarItemContent>
+						<SidebarItemRow>
+							<SidebarItemTitle>engineering</SidebarItemTitle>
+							<SidebarItemTimestamp>11:02</SidebarItemTimestamp>
+						</SidebarItemRow>
+					</SidebarItemContent>
+				</SidebarItem>
+				<SidebarItem highlighted onPress={() => setSidebar((n) => n + 1)}>
+					<SidebarItemIcon icon='balloon' highlighted />
+					<SidebarItemContent>
+						<SidebarItemRow>
+							<SidebarItemTitle>random</SidebarItemTitle>
+							<SidebarItemTimestamp>09:15</SidebarItemTimestamp>
+						</SidebarItemRow>
+					</SidebarItemContent>
+					<SidebarItemBadge variant='danger'>12</SidebarItemBadge>
+				</SidebarItem>
+				<SidebarItem onPress={() => setSidebar((n) => n + 1)}>
+					<SidebarItemAvatarWrapper>
+						<AppAvatar url={mockAvatar('rocket.cat')} size='x24' />
+					</SidebarItemAvatarWrapper>
+					<SidebarItemContent>
+						<SidebarItemRow>
+							<SidebarItemTitle>rocket.cat</SidebarItemTitle>
+							<SidebarItemTimestamp>yesterday</SidebarItemTimestamp>
+						</SidebarItemRow>
 					</SidebarItemContent>
 				</SidebarItem>
 			</Cell>
@@ -437,6 +481,18 @@ export function Content() {
 						<Icon name='bell' size='x20' />
 					</NavBarSection>
 				</NavBar>
+			</Cell>
+			<Cell name='Box element mapping (a / code / img)'>
+				<View style={{ gap: 8, width: '100%' }}>
+					<Box is='a' href='https://rocket.chat'>Link via Box is=a</Box>
+					<Box is='code'>monospace via Box is=code</Box>
+					<Box is='img' src={pngUrl} alt='Logo' width={48} height={48} />
+					<View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+						<Box is='span'>span text</Box>
+						<Box is='strong'>strong text</Box>
+						<Box is='em'>em text</Box>
+					</View>
+				</View>
 			</Cell>
 			<Cell name={`CheckBox (checked: ${checked})`}>
 				<CheckBox
