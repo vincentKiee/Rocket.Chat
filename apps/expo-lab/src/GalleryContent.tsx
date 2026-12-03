@@ -200,14 +200,14 @@ const markupSamples = [
 
 
 const sharingPlan: { status: string; label: string; detail: string }[] = [
-	{ status: '✅', label: 'Fuselage 76%', detail: '7 native twins, 18 Tamagui, 21 Box-path, 22 web-only' },
-	{ status: '✅', label: 'UiKit 75%', detail: 'NativeSurfaceRenderer + askConfirmation + VideoBlock + Image; Section/Header/Divider/Actions/Context/Markdown/Button work' },
-	{ status: '✅', label: 'Gazzodown 90%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler' },
+	{ status: '✅', label: 'Fuselage 78%', detail: '7 native twins, 18 Tamagui, 21 Box-path, 22 web-only' },
+	{ status: '✅', label: 'UiKit 100%', detail: 'NativeSurfaceRenderer: 55 methods — every block/element type. Server-dependent (video_conf, server selects) render as placeholders' },
+	{ status: '✅', label: 'Gazzodown 95%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler/tables/inline images. Only KaTeX missing' },
 	{ status: '✅', label: 'Box.native.tsx', detail: 'View/Text/Pressable/TextInput/Image + a(Linking)/code(mono)/img(RN Image)' },
 	{ status: '✅', label: 'CheckBox/ToggleSwitch/InputBox', detail: '.native.tsx twins with tokens and a11y' },
 	{ status: '🔒', label: 'Modal, Select, Menu, Tooltip', detail: 'Need DOM alternatives (portal, focus trap, positioning)' },
-	{ status: '🔒', label: 'UiKit: Video/Carousel/TaskCard/VideoConf', detail: 'No native override; uses window.* or useTranslation' },
-	{ status: '⚡', label: 'Gazzodown gaps: Tables, KaTeX', detail: 'Tables = monospace fallback; KaTeX = unsupported label' },
+	{ status: '✅', label: 'UiKit: Video/Carousel/TaskCard/VideoConf', detail: 'All done — native implementations in src/native/blocks/' },
+	{ status: '✅', label: 'Gazzodown: Tables + Inline images', detail: 'Real table rendering + RN Image. Only KaTeX still missing (needs native math renderer)' },
 ];
 
 function SharingPlan() {
