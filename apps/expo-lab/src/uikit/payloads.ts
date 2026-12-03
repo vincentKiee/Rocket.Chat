@@ -154,6 +154,42 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'container (collapsible)',
+		blocks: [
+			{
+				type: 'container',
+				appId,
+				blockId: 'cnt1',
+				title: plain('Build Summary'),
+				subtitle: plain('CI pipeline results'),
+				icon: { image_url: logo, alt_text: 'RC' },
+				is_collapsible: true,
+				child_blocks: [
+					{ type: 'section', appId, blockId: 'cnt-s1', text: mrkdwn('*Status*: All checks passed') },
+					{ type: 'divider', appId, blockId: 'cnt-d1' },
+					{ type: 'context', appId, blockId: 'cnt-c1', elements: [mrkdwn('Finished at 14:32 · 3m 45s')] },
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'plan (multi-step tasks)',
+		blocks: [
+			{
+				type: 'plan',
+				appId,
+				blockId: 'plan1',
+				title: 'Deployment checklist',
+				tasks: [
+					{ task_id: 'build', title: 'Built the container image', status: 'complete', output: { type: 'rich_text', elements: [{ type: 'rich_text_section', elements: [{ type: 'text', text: 'Image tagged v2.4.1' }] }] } },
+					{ task_id: 'migrate', title: 'Running database migrations', status: 'in_progress' },
+					{ task_id: 'rollout', title: 'Rolling out to production', status: 'pending' },
+					{ task_id: 'smoke', title: 'Smoke tests', status: 'error', output: { type: 'rich_text', elements: [{ type: 'rich_text_section', elements: [{ type: 'text', text: 'Login check timed out' }] }] } },
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'malformed (must not throw)',
 		blocks: [
 			null,
