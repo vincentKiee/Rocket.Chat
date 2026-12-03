@@ -4,6 +4,7 @@ import {
 	SidebarItemAvatarWrapper,
 	SidebarItemBadge,
 	SidebarItemCol,
+	SidebarItemContent,
 	SidebarItemIcon,
 	SidebarItemRow,
 	SidebarItemTimestamp,
@@ -20,23 +21,46 @@ type Props = { session: Session; onOpen: (room: RoomItem) => void; onLogout: () 
 
 const roomIcon = { c: 'hash', p: 'hashtag-lock', d: 'at', l: 'headset' } as const;
 
+function formatTimestamp(iso?: string): string {
+	if (!iso) return '';
+	const date = new Date(iso);
+	const now = new Date();
+	const isToday = date.toDateString() === now.toDateString();
+	if (isToday) return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+	const yesterday = new Date(now);
+	yesterday.setDate(yesterday.getDate() - 1);
+	if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+	return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
+function subtitle(item: RoomItem): string {
+	if (!item.lastMessageText) return '';
+	const prefix = item.t !== 'd' && item.lastMessageUser ? `${item.lastMessageUser}: ` : '';
+	const text = item.lastMessageText.replace(/\n/g, ' ');
+	return `${prefix}${text}`;
+}
+
 const headerBtn = { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 4, backgroundColor: '#e4e7ea' } as const;
 const headerBtnText = { fontSize: 14, fontWeight: '500' as const, color: '#2f343d' } as const;
 
 function RoomRow({ item, session, onOpen }: { item: RoomItem; session: Session; onOpen: (room: RoomItem) => void }) {
+	const sub = subtitle(item);
 	return (
 		<SidebarItem is='div' onPress={() => onOpen(item)} highlighted={item.unread > 0}>
 			<SidebarItemAvatarWrapper>
 				<AppAvatar url={roomAvatarUrl(session, item)} />
 			</SidebarItemAvatarWrapper>
-			<SidebarItemIcon icon={roomIcon[item.t]} />
 			<SidebarItemCol>
 				<SidebarItemRow>
+					<SidebarItemIcon icon={roomIcon[item.t]} />
 					<SidebarItemTitle unread={item.unread > 0}>{item.title}</SidebarItemTitle>
-					<SidebarItemTimestamp>{''}</SidebarItemTimestamp>
+					<SidebarItemTimestamp>{formatTimestamp(item.lm)}</SidebarItemTimestamp>
+				</SidebarItemRow>
+				<SidebarItemRow>
+					<SidebarItemContent>{sub}</SidebarItemContent>
+					{item.unread > 0 && <SidebarItemBadge variant='primary'>{item.unread}</SidebarItemBadge>}
 				</SidebarItemRow>
 			</SidebarItemCol>
-			{item.unread > 0 && <SidebarItemBadge variant='primary'>{item.unread}</SidebarItemBadge>}
 		</SidebarItem>
 	);
 }
