@@ -39,6 +39,7 @@ import {
 	SidebarItem,
 	SidebarItemAvatarWrapper,
 	SidebarItemBadge,
+	SidebarItemCol,
 	SidebarItemContent,
 	SidebarItemIcon,
 	SidebarItemRow,
@@ -418,49 +419,61 @@ export function Content() {
 					<ItemMeta>12:34</ItemMeta>
 				</Item>
 			</Cell>
-			<Cell name='Sidebar — channel list' presses={sidebar} column bleed>
+			<Cell name='Sidebar — extended view' presses={sidebar} column bleed>
 				<SidebarItem selected onPress={() => setSidebar((n) => n + 1)}>
 					<SidebarItemAvatarWrapper>
 						<AppAvatar url={mockAvatar('general')} size='x24' />
 					</SidebarItemAvatarWrapper>
-					<SidebarItemIcon icon='hash' />
-					<SidebarItemContent>
+					<SidebarItemCol>
 						<SidebarItemRow>
-							<SidebarItemTitle>general</SidebarItemTitle>
+							<SidebarItemIcon icon='hash' />
+							<SidebarItemTitle unread>general</SidebarItemTitle>
 							<SidebarItemTimestamp>12:34</SidebarItemTimestamp>
 						</SidebarItemRow>
-					</SidebarItemContent>
-					<SidebarItemBadge variant='primary'>3</SidebarItemBadge>
+						<SidebarItemRow>
+							<SidebarItemContent>rafael: Release notes are up</SidebarItemContent>
+							<SidebarItemBadge variant='primary'>3</SidebarItemBadge>
+						</SidebarItemRow>
+					</SidebarItemCol>
 				</SidebarItem>
 				<SidebarItem onPress={() => setSidebar((n) => n + 1)}>
-					<SidebarItemIcon icon='lock' />
-					<SidebarItemContent>
+					<SidebarItemCol>
 						<SidebarItemRow>
+							<SidebarItemIcon icon='lock' />
 							<SidebarItemTitle>engineering</SidebarItemTitle>
 							<SidebarItemTimestamp>11:02</SidebarItemTimestamp>
 						</SidebarItemRow>
-					</SidebarItemContent>
+						<SidebarItemRow>
+							<SidebarItemContent>maria: Looks good, approved</SidebarItemContent>
+						</SidebarItemRow>
+					</SidebarItemCol>
 				</SidebarItem>
 				<SidebarItem highlighted onPress={() => setSidebar((n) => n + 1)}>
-					<SidebarItemIcon icon='balloon' highlighted />
-					<SidebarItemContent>
+					<SidebarItemCol>
 						<SidebarItemRow>
-							<SidebarItemTitle>random</SidebarItemTitle>
+							<SidebarItemIcon icon='balloon' highlighted />
+							<SidebarItemTitle unread>random</SidebarItemTitle>
 							<SidebarItemTimestamp>09:15</SidebarItemTimestamp>
 						</SidebarItemRow>
-					</SidebarItemContent>
-					<SidebarItemBadge variant='danger'>12</SidebarItemBadge>
+						<SidebarItemRow>
+							<SidebarItemContent>carlos: Can we move the launch?</SidebarItemContent>
+							<SidebarItemBadge variant='danger'>12</SidebarItemBadge>
+						</SidebarItemRow>
+					</SidebarItemCol>
 				</SidebarItem>
 				<SidebarItem onPress={() => setSidebar((n) => n + 1)}>
 					<SidebarItemAvatarWrapper>
 						<AppAvatar url={mockAvatar('rocket.cat')} size='x24' />
 					</SidebarItemAvatarWrapper>
-					<SidebarItemContent>
+					<SidebarItemCol>
 						<SidebarItemRow>
 							<SidebarItemTitle>rocket.cat</SidebarItemTitle>
 							<SidebarItemTimestamp>yesterday</SidebarItemTimestamp>
 						</SidebarItemRow>
-					</SidebarItemContent>
+						<SidebarItemRow>
+							<SidebarItemContent>Thanks for the update!</SidebarItemContent>
+						</SidebarItemRow>
+					</SidebarItemCol>
 				</SidebarItem>
 			</Cell>
 			<Cell name='Contextualbar header + content (L4)'>
