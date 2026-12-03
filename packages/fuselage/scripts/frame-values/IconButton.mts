@@ -60,6 +60,9 @@ const filledPalettes = {
 /** Pressed shows the secondary Button's press colors at rest: hover, press and focus still win over it. */
 const pressedStyle = (colors: Colors) => paintStyle({ ...colors, background: secondary.activeBackground, border: secondary.activeBorder });
 
+/** A button disabled through `aria-disabled` keeps the focus, so its disabled look keeps the focus ring. */
+const focusableDisabledPaint = (colors: Colors) => ({ ...disabledPaint(colors), boxShadow: focusRing(colors.focusShadow) });
+
 const ghostTones = { default: 'secondary', danger: 'danger', warning: 'warning', success: 'success', primary: 'primary' } as const;
 
 /**
@@ -85,11 +88,11 @@ const generateIconButton = () => {
 	for (const [name, colors] of Object.entries(barePalettes)) {
 		paints[name] = paintStyle(colors);
 		paints[`${name}-pressed`] = pressedStyle(colors);
-		paints[`${name}-disabled`] = disabledPaint(colors);
+		paints[`${name}-disabled`] = focusableDisabledPaint(colors);
 	}
 	for (const [name, colors] of Object.entries(filledPalettes)) {
 		paints[name] = paintStyle(colors);
-		paints[`${name}-disabled`] = disabledPaint(colors);
+		paints[`${name}-disabled`] = focusableDisabledPaint(colors);
 	}
 	for (const [tone, kind] of Object.entries(ghostTones)) {
 		paints[`ghost-${tone}`] = ghostStyle(kind);

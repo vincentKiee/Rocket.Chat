@@ -1,5 +1,6 @@
 import { composeStories } from '@storybook/react';
 import { isInaccessible, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { render } from '../../testing';
 import { Badge } from '../Badge';
@@ -109,5 +110,40 @@ describe('[IconButton Component]', () => {
 		const link = screen.getByRole('link', { name: 'balloon' });
 		expect(link).toHaveAttribute('target', '_blank');
 		expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+	});
+	describe('disabled through aria-disabled', () => {
+		it('stays focusable', async () => {
+			render(<IconButton icon='balloon' aria-label='balloon' aria-disabled />);
+
+			await userEvent.tab();
+
+			const button = screen.getByRole('button', { name: 'balloon' });
+			expect(button).not.toBeDisabled();
+			expect(button).toHaveFocus();
+		});
+
+		it('ignores presses', async () => {
+			const onPress = jest.fn();
+			const onClick = jest.fn();
+			render(<IconButton icon='balloon' aria-label='balloon' aria-disabled onPress={onPress} onClick={onClick} />);
+
+			await userEvent.click(screen.getByRole('button', { name: 'balloon' }));
+
+			expect(onPress).not.toHaveBeenCalled();
+			expect(onClick).not.toHaveBeenCalled();
+		});
+
+		it('does not submit its form', async () => {
+			const onSubmit = jest.fn((event: { preventDefault: () => void }) => event.preventDefault());
+			render(
+				<form onSubmit={onSubmit}>
+					<IconButton icon='balloon' aria-label='balloon' type='submit' aria-disabled />
+				</form>,
+			);
+
+			await userEvent.click(screen.getByRole('button', { name: 'balloon' }));
+
+			expect(onSubmit).not.toHaveBeenCalled();
+		});
 	});
 });

@@ -90,6 +90,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-font-on-secondary-disabled',
 		borderColor: 'transparent',
 		backgroundColor: 'transparent',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-shadow-highlight',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'info': {
 		color: '$rcx-status-font-on-info',
@@ -136,6 +141,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-background-primary-disabled',
 		borderColor: 'transparent',
 		backgroundColor: 'transparent',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-shadow-highlight',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'success': {
 		color: '$rcx-status-font-on-success',
@@ -182,6 +192,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-background-success-disabled',
 		borderColor: 'transparent',
 		backgroundColor: 'transparent',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-stroke-light',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'warning': {
 		color: '$rcx-status-font-on-warning',
@@ -228,6 +243,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-background-warning-disabled',
 		borderColor: 'transparent',
 		backgroundColor: 'transparent',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-stroke-light',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'danger': {
 		color: '$rcx-status-font-on-danger',
@@ -274,6 +294,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-background-danger-disabled',
 		borderColor: 'transparent',
 		backgroundColor: 'transparent',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-shadow-extra-light-error',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'secondary': {
 		color: '$rcx-button-font-on-secondary',
@@ -300,6 +325,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-font-on-secondary-disabled',
 		borderColor: '$rcx-button-background-secondary-disabled',
 		backgroundColor: '$rcx-button-background-secondary-disabled',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-shadow-highlight',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'secondary-info': {
 		color: '$rcx-button-font-on-primary',
@@ -326,6 +356,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-font-on-primary-disabled',
 		borderColor: '$rcx-button-background-primary-disabled',
 		backgroundColor: '$rcx-button-background-primary-disabled',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-shadow-highlight',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'secondary-success': {
 		color: '$rcx-button-font-on-success',
@@ -352,6 +387,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-font-on-success-disabled',
 		borderColor: '$rcx-button-background-success-disabled',
 		backgroundColor: '$rcx-button-background-success-disabled',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-stroke-light',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'secondary-warning': {
 		color: '$rcx-button-font-on-warning',
@@ -378,6 +418,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-font-on-warning-disabled',
 		borderColor: '$rcx-button-background-warning-disabled',
 		backgroundColor: '$rcx-button-background-warning-disabled',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-stroke-light',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'secondary-danger': {
 		color: '$rcx-button-font-on-danger',
@@ -404,6 +449,11 @@ const iconButtonPaints = {
 		color: '$rcx-button-font-on-danger-disabled',
 		borderColor: '$rcx-button-background-danger-disabled',
 		backgroundColor: '$rcx-button-background-danger-disabled',
+		boxShadow: {
+			'focus-visible': '0 0 0 2px $rcx-shadow-extra-light-error',
+			'hover': 'none',
+			'press': 'none',
+		},
 	},
 	'ghost-default': {
 		color: '$rcx-button-font-on-secondary',
@@ -687,17 +737,24 @@ const layerOf = (badged: boolean, segmented: boolean) => {
 
 const hasPressedPaint = (paint: string): paint is 'icon' | 'info' | 'success' | 'warning' | 'danger' => !paint.startsWith('secondary');
 
+/** What a button disabled through `aria-disabled` does when pressed: nothing, not even submit a form or follow a link. */
+const blockedPress = { onClick: (event: { preventDefault: () => void }) => event.preventDefault() };
+
 function IconButton(props: IconButtonProps) {
 	const { icon, badge, badgePosition = 'top-end', variant, size = 'large', pressed, color, disabled, children, className } = props;
 	const segment = useContext(SegmentContext);
+	// A button disabled through `aria-disabled` keeps the focus, and looks and acts disabled
+	const focusableDisabled = !disabled && (props['aria-disabled'] === true || props['aria-disabled'] === 'true');
+	const looksDisabled = disabled || focusableDisabled;
+	const press = focusableDisabled ? blockedPress : props;
 	// `secondary-info` is the name of the paint and of the class of the primary variant
 	const name = variant === 'primary' ? 'secondary-info' : variant;
 	const kind = name ?? 'icon';
 
 	const paintOf = () => {
 		// The trigger of a split button is a ghost over the group's background, whichever variant it has, and looks like the disabled action when disabled
-		if (segment?.ghost) return disabled ? (`ghost-${segment.tone}-disabled` as const) : (`ghost-${segment.tone}` as const);
-		if (disabled) return `${kind}-disabled` as const;
+		if (segment?.ghost) return looksDisabled ? (`ghost-${segment.tone}-disabled` as const) : (`ghost-${segment.tone}` as const);
+		if (looksDisabled) return `${kind}-disabled` as const;
 		return pressed && hasPressedPaint(kind) ? (`${kind}-pressed` as const) : kind;
 	};
 
@@ -719,7 +776,7 @@ function IconButton(props: IconButtonProps) {
 		// The button is not a Box, so without this the margins of a Margins above it would land on the Boxes inside it
 		<BoxTransforms.Provider value={null}>
 			{/* The glyph takes the color whichever way the caller gave the icon; a disabled button keeps its disabled one */}
-			<IconButtonContent glyph={disabled ? undefined : color}>
+			<IconButtonContent glyph={looksDisabled ? undefined : color}>
 				{isValidElement<any>(icon) ? icon : <Icon name={icon} size={iconSizes[size]} />}
 				{children}
 			</IconButtonContent>
@@ -748,7 +805,7 @@ function IconButton(props: IconButtonProps) {
 						<a
 							{...ariaAndDataAttributes(props)}
 							{...pickWebInteractionHandlers(props)}
-							{...pickWebPressHandlers(props)}
+							{...pickWebPressHandlers(press)}
 							href={props.href}
 							target={props.target ?? (props.external ? '_blank' : undefined)}
 							rel={props.rel ?? (props.external ? 'noopener noreferrer' : undefined)}
@@ -779,7 +836,7 @@ function IconButton(props: IconButtonProps) {
 					<button
 						{...ariaAndDataAttributes(props)}
 						{...pickWebInteractionHandlers(props)}
-						{...pickWebPressHandlers(props)}
+						{...pickWebPressHandlers(press)}
 						type={props.type ?? 'button'}
 						form={props.form}
 						name={props.name}
