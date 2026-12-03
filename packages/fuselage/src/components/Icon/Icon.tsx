@@ -17,9 +17,11 @@ export type IconProps = ElementProps<HTMLElement> & {
 	color?: IconColor;
 };
 
+const iconFontStyle = { fontFamily: 'RocketChat', fontStyle: 'normal' as const, fontWeight: '400' as const };
+
 function Icon({ name, size, ...props }: IconProps) {
 	return (
-		<Box is='i' rcx-icon rcx-icon--name={name} aria-hidden='true' fontSize={size} {...props}>
+		<Box is='i' rcx-icon rcx-icon--name={name} aria-hidden='true' fontSize={size} {...props} style={iconFontStyle}>
 			{nameToCharacterMapping[name]}
 		</Box>
 	);
