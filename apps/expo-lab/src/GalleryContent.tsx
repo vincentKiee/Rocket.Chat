@@ -69,6 +69,7 @@ import {
 	CardHeader,
 	CardRow,
 	CardTitle,
+	Stack,
 } from '@rocket.chat/fuselage';
 
 import { parse, type Root } from '@rocket.chat/message-parser';
@@ -221,7 +222,7 @@ const markupSamples = [
 
 
 const sharingPlan: { status: string; label: string; detail: string }[] = [
-	{ status: '✅', label: 'Fuselage 79%', detail: '7 native twins, 18 Tamagui, 22 Box-path, 21 web-only' },
+	{ status: '✅', label: 'Fuselage 80%', detail: '7 native twins, 18 Tamagui, 23 Box-path, 20 web-only' },
 	{ status: '✅', label: 'UiKit 100%', detail: 'NativeSurfaceRenderer: 55 methods — every block/element type. Server-dependent (video_conf, server selects) render as placeholders' },
 	{ status: '✅', label: 'Gazzodown 95%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler/tables/inline images. Only KaTeX missing' },
 	{ status: '✅', label: 'Box.native.tsx', detail: 'View/Text/Pressable/TextInput/Image + a(Linking)/code(mono)/img(RN Image)' },
@@ -663,6 +664,18 @@ export function Content() {
 						<Button variant='secondary'>Action</Button>
 					</CardControls>
 				</Card>
+			</Cell>
+			<Cell name='Stack row / column'>
+				<Stack direction='row' gap={8} align='center'>
+					<Badge variant='primary'>A</Badge>
+					<Badge variant='secondary'>B</Badge>
+					<Badge variant='danger'>C</Badge>
+				</Stack>
+				<Stack direction='column' gap={4}>
+					<Tag>Row 1</Tag>
+					<Tag>Row 2</Tag>
+					<Tag>Row 3</Tag>
+				</Stack>
 			</Cell>
 		</>
 	);
