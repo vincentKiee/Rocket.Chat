@@ -434,6 +434,85 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'data table',
+		blocks: [
+			{
+				type: 'data_table',
+				appId,
+				blockId: 'dt1',
+				title: 'Monthly metrics',
+				rows: [
+					[{ type: 'raw_text', text: 'Metric' }, { type: 'raw_text', text: 'Oct' }, { type: 'raw_text', text: 'Nov' }, { type: 'raw_text', text: 'Dec' }],
+					[{ type: 'raw_text', text: 'Active Users' }, { type: 'raw_number', value: 12400 }, { type: 'raw_number', value: 13100 }, { type: 'raw_number', value: 14800 }],
+					[{ type: 'raw_text', text: 'Messages' }, { type: 'raw_number', value: 452000 }, { type: 'raw_number', value: 489000 }, { type: 'raw_number', value: 521000 }],
+					[{ type: 'raw_text', text: 'File uploads' }, { type: 'raw_number', value: 8100 }, { type: 'raw_number', value: 9300 }, { type: 'raw_number', value: 10200 }],
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'data visualization: pie',
+		blocks: [
+			{
+				type: 'data_visualization',
+				title: 'Channel usage share',
+				chart: {
+					type: 'pie',
+					segments: [
+						{ label: 'General', value: 45 },
+						{ label: 'Engineering', value: 28 },
+						{ label: 'Support', value: 18 },
+						{ label: 'Other', value: 9 },
+					],
+				},
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'data visualization: bar',
+		blocks: [
+			{
+				type: 'data_visualization',
+				title: 'Messages per day',
+				chart: {
+					type: 'bar',
+					series: [
+						{ name: 'Public', data: [{ label: 'Mon', value: 320 }, { label: 'Tue', value: 410 }, { label: 'Wed', value: 380 }, { label: 'Thu', value: 450 }, { label: 'Fri', value: 290 }] },
+						{ name: 'Private', data: [{ label: 'Mon', value: 180 }, { label: 'Tue', value: 210 }, { label: 'Wed', value: 190 }, { label: 'Thu', value: 240 }, { label: 'Fri', value: 160 }] },
+					],
+					axis_config: { categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], x_label: 'Day', y_label: 'Messages' },
+				},
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'server selects (stubs)',
+		blocks: [
+			{
+				type: 'actions',
+				appId,
+				blockId: 'ss1',
+				elements: [
+					{ type: 'users_select', appId, blockId: 'ss1', actionId: 'user', placeholder: plain('Select a user') },
+					{ type: 'channels_select', appId, blockId: 'ss1', actionId: 'chan', placeholder: plain('Select a channel') },
+					{ type: 'conversations_select', appId, blockId: 'ss1', actionId: 'conv', placeholder: plain('Select a conversation') },
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'file input (stub)',
+		blocks: [
+			{
+				type: 'input',
+				appId,
+				blockId: 'fi1',
+				label: plain('Attachment'),
+				element: { type: 'file_input', appId, blockId: 'fi1', actionId: 'file', placeholder: plain('Upload a file') },
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'malformed (must not throw)',
 		blocks: [
 			null,
