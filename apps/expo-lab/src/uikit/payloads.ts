@@ -513,6 +513,17 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'video conference (stub)',
+		blocks: [
+			{
+				type: 'video_conf',
+				appId: 'videoconf-core',
+				blockId: 'vc1',
+				callId: 'sample-call-id-abc123',
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'malformed (must not throw)',
 		blocks: [
 			null,
