@@ -80,6 +80,8 @@ import {
 	Tile,
 	ToastBar,
 	Tooltip,
+	CardGrid,
+	CardGroup,
 } from '@rocket.chat/fuselage';
 
 import { parse, type Root } from '@rocket.chat/message-parser';
@@ -232,13 +234,15 @@ const markupSamples = [
 
 
 const sharingPlan: { status: string; label: string; detail: string }[] = [
-	{ status: '✅', label: 'Fuselage 87%', detail: '10 native twins, 18 Tamagui, 31 Box-path, 9 web-only' },
+	{ status: '✅', label: 'Fuselage 88%', detail: '10 native twins, 18 Tamagui, 34 Box-path, 11 web-only (9 overlay + 2 DOM-only)' },
 	{ status: '✅', label: 'UiKit 100%', detail: 'NativeSurfaceRenderer: 55 methods — every block/element type. Server-dependent (video_conf, server selects) render as placeholders' },
 	{ status: '✅', label: 'Gazzodown 95%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler/tables/inline images. Only KaTeX missing' },
 	{ status: '✅', label: 'Box.native.tsx', detail: 'View/Text/Pressable/TextInput/Image + a(Linking)/code(mono)/img(RN Image)' },
 	{ status: '✅', label: 'CheckBox/ToggleSwitch/InputBox', detail: '.native.tsx twins with tokens and a11y' },
 	{ status: '✅', label: 'Modal/Slider/ToastBar .native.tsx', detail: 'RN Modal, tap-to-set slider, toast with variants' },
-	{ status: '🔒', label: 'Select, Menu, Popover (9 left)', detail: 'Need RN overlay/positioning system (react-aria portals)' },
+	{ status: '✅', label: 'CardGrid/CardGroup/Sidebar → Box', detail: 'Already use Box or converted. Sidebar sub-files still raw HTML' },
+	{ status: '🔒', label: '9 overlay-blocked', detail: 'Select, MultiSelect, PaginatedSelect, AutoComplete, Menu, Dropdown, Options, Popover, PositionAnimated' },
+	{ status: '🔒', label: '2 DOM-only', detail: 'Scrollable (custom scrollbar CSS), PaletteStyleTag (style injection portal)' },
 	{ status: '✅', label: 'UiKit: Video/Carousel/TaskCard/VideoConf', detail: 'All done — native implementations in src/native/blocks/' },
 	{ status: '✅', label: 'Gazzodown: Tables + Inline images', detail: 'Real table rendering + RN Image. Only KaTeX still missing (needs native math renderer)' },
 ];
@@ -677,6 +681,29 @@ export function Content() {
 						<Button variant='secondary'>Action</Button>
 					</CardControls>
 				</Card>
+			</Cell>
+			<Cell name='CardGroup vertical'>
+				<CardGroup vertical>
+					<Card>
+						<CardBody>Card A</CardBody>
+					</Card>
+					<Card>
+						<CardBody>Card B</CardBody>
+					</Card>
+				</CardGroup>
+			</Cell>
+			<Cell name='CardGrid'>
+				<CardGrid>
+					<Card>
+						<CardBody>Grid 1</CardBody>
+					</Card>
+					<Card>
+						<CardBody>Grid 2</CardBody>
+					</Card>
+					<Card>
+						<CardBody>Grid 3</CardBody>
+					</Card>
+				</CardGrid>
 			</Cell>
 			<Cell name='Stack row / column'>
 				<Stack direction='row' gap={8} align='center'>
