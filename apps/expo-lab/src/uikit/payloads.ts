@@ -311,6 +311,129 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'static select + multi select',
+		blocks: [
+			{
+				type: 'actions',
+				appId,
+				blockId: 'sel1',
+				elements: [
+					{
+						type: 'static_select',
+						appId,
+						blockId: 'sel1',
+						actionId: 'region',
+						placeholder: plain('Select region'),
+						options: [
+							{ text: plain('US East'), value: 'us-east' },
+							{ text: plain('US West'), value: 'us-west' },
+							{ text: plain('EU'), value: 'eu' },
+							{ text: plain('Asia Pacific'), value: 'apac' },
+						],
+					},
+				],
+			},
+			{
+				type: 'actions',
+				appId,
+				blockId: 'msel1',
+				elements: [
+					{
+						type: 'multi_static_select',
+						appId,
+						blockId: 'msel1',
+						actionId: 'tags',
+						placeholder: plain('Select tags'),
+						options: [
+							{ text: plain('Bug'), value: 'bug' },
+							{ text: plain('Feature'), value: 'feature' },
+							{ text: plain('Enhancement'), value: 'enhancement' },
+							{ text: plain('Documentation'), value: 'docs' },
+						],
+					},
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'datepicker + timepicker',
+		blocks: [
+			{
+				type: 'actions',
+				appId,
+				blockId: 'dp1',
+				elements: [
+					{ type: 'datepicker', appId, blockId: 'dp1', actionId: 'date', placeholder: plain('Pick a date') },
+					{ type: 'time_picker', appId, blockId: 'dp1', actionId: 'time', placeholder: plain('Pick a time') },
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'icon + icon button + feedback',
+		blocks: [
+			{
+				type: 'context',
+				appId,
+				blockId: 'ico1',
+				elements: [
+					{ type: 'icon', name: 'info-circled', variant: 'secondary' },
+					mrkdwn('This message was delivered successfully'),
+				],
+			},
+			{
+				type: 'actions',
+				appId,
+				blockId: 'fb1',
+				elements: [
+					{ type: 'feedback_buttons', appId, blockId: 'fb1', actionId: 'feedback' },
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'preview block',
+		blocks: [
+			{
+				type: 'preview',
+				appId,
+				blockId: 'prev1',
+				externalUrl: 'https://rocket.chat',
+				title: [plain('Rocket.Chat - Communications Platform')],
+				description: [plain('The leading open-source communications platform for organizations with high standards of data protection.')],
+				thumb: { url: logo },
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'layout grid',
+		blocks: [
+			{
+				type: 'layout',
+				appId,
+				blockId: 'lay1',
+				label: 'Service Health',
+				is_label_visible: true,
+				grid_lines: 'rows',
+				rows: [
+					{
+						items: [
+							{ block: { type: 'section', appId, blockId: 'g1', text: mrkdwn('*API*\nHealthy') }, width: 'standard' },
+							{ block: { type: 'section', appId, blockId: 'g2', text: mrkdwn('*DB*\nHealthy') }, width: 'standard' },
+							{ block: { type: 'section', appId, blockId: 'g3', text: mrkdwn('*Cache*\nDegraded') }, width: 'standard' },
+						],
+					},
+					{
+						items: [
+							{ block: { type: 'section', appId, blockId: 'g4', text: mrkdwn('*Workers*\n12 running') }, width: 'wide' },
+							{ block: { type: 'section', appId, blockId: 'g5', text: mrkdwn('*Queue*\n0 pending') }, width: 'narrow' },
+						],
+					},
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'malformed (must not throw)',
 		blocks: [
 			null,
