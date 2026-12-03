@@ -124,6 +124,36 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'task card',
+		blocks: [
+			{
+				type: 'task_card',
+				task_id: 'search',
+				title: 'Searching the documentation',
+				status: 'complete',
+				details: { type: 'rich_text', elements: [{ type: 'rich_text_section', elements: [{ type: 'text', text: 'Look for the data retention policy' }] }] },
+				output: { type: 'rich_text', elements: [{ type: 'rich_text_section', elements: [{ type: 'text', text: 'Found two pages that describe it' }] }] },
+				sources: [
+					{ type: 'url', url: 'https://docs.rocket.chat', text: 'Rocket.Chat docs' },
+					{ type: 'url', url: 'https://rocket.chat', text: 'rocket.chat' },
+				],
+			},
+			{
+				type: 'task_card',
+				task_id: 'migrate',
+				title: 'Running database migrations',
+				status: 'in_progress',
+			},
+			{
+				type: 'task_card',
+				task_id: 'smoke',
+				title: 'Smoke tests',
+				status: 'error',
+				output: { type: 'rich_text', elements: [{ type: 'rich_text_section', elements: [{ type: 'text', text: 'Login check timed out' }] }] },
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'malformed (must not throw)',
 		blocks: [
 			null,

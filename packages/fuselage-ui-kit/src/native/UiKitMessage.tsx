@@ -15,6 +15,7 @@ import { ButtonElement, ImageElement } from './blocks/elements';
 import { MarkdownBlock } from './blocks/layout';
 import { CarouselBlock } from './blocks/carousel';
 import { ImageBlock, VideoBlock } from './blocks/media';
+import { TaskCardBlock } from './blocks/taskCard';
 import { renderTextObject } from './text';
 
 class BlockBoundary extends Component<{ type: string; children: ReactNode }, { failed: boolean }> {
@@ -122,6 +123,10 @@ export class NativeSurfaceRenderer extends UiKit.SurfaceRenderer<ReactElement> {
 
 	carousel(block: UiKit.CarouselBlock, context: UiKit.BlockContext, index: number) {
 		return context === UiKit.BlockContext.BLOCK ? <CarouselBlock key={index} block={block} renderer={this} /> : null;
+	}
+
+	task_card(block: UiKit.TaskCardBlock, context: UiKit.BlockContext, index: number) {
+		return context === UiKit.BlockContext.BLOCK ? <TaskCardBlock key={index} block={block} renderer={this} /> : null;
 	}
 
 	button(block: UiKit.ButtonElement, context: UiKit.BlockContext, index: number) {
