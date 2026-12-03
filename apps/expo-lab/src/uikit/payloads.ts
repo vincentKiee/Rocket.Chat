@@ -190,6 +190,90 @@ export const samplePayloads: SamplePayload[] = [
 		] as unknown as UiKit.Block[],
 	},
 	{
+		name: 'toggle switch + checkbox + radio',
+		blocks: [
+			{
+				type: 'section',
+				appId,
+				blockId: 'ts1',
+				text: mrkdwn('*Notifications*'),
+				accessory: {
+					type: 'toggle_switch',
+					appId,
+					blockId: 'ts1',
+					actionId: 'notifs',
+					options: [
+						{ text: plain('Desktop'), value: 'desktop' },
+						{ text: plain('Mobile'), value: 'mobile' },
+						{ text: plain('Email'), value: 'email' },
+					],
+					initialOptions: [{ text: plain('Desktop'), value: 'desktop' }],
+				},
+			},
+			{
+				type: 'actions',
+				appId,
+				blockId: 'cb1',
+				elements: [
+					{
+						type: 'checkbox',
+						appId,
+						blockId: 'cb1',
+						actionId: 'langs',
+						options: [
+							{ text: plain('TypeScript'), value: 'ts' },
+							{ text: plain('Rust'), value: 'rs' },
+							{ text: plain('Go'), value: 'go' },
+						],
+						initialOptions: [{ text: plain('TypeScript'), value: 'ts' }],
+					},
+				],
+			},
+			{
+				type: 'actions',
+				appId,
+				blockId: 'rb1',
+				elements: [
+					{
+						type: 'radio_button',
+						appId,
+						blockId: 'rb1',
+						actionId: 'priority',
+						options: [
+							{ text: plain('Low'), value: 'low' },
+							{ text: plain('Medium'), value: 'medium' },
+							{ text: plain('High'), value: 'high' },
+						],
+						initialOption: { text: plain('Medium'), value: 'medium' },
+					},
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
+		name: 'linear scale',
+		blocks: [
+			{
+				type: 'actions',
+				appId,
+				blockId: 'ls1',
+				elements: [
+					{
+						type: 'linear_scale',
+						appId,
+						blockId: 'ls1',
+						actionId: 'rating',
+						minValue: 1,
+						maxValue: 5,
+						initialValue: 3,
+						preLabel: plain('Bad'),
+						postLabel: plain('Great'),
+					},
+				],
+			},
+		] as unknown as UiKit.Block[],
+	},
+	{
 		name: 'malformed (must not throw)',
 		blocks: [
 			null,
