@@ -1,7 +1,7 @@
 import type { Dispatch, HTMLAttributes, SetStateAction } from 'react';
 import { useId, useMemo } from 'react';
 
-import { cx } from '../../helpers/composeClassNames';
+import { Box } from '../Box';
 import { Chevron } from '../Chevron';
 
 export type ItemsPerPage = 25 | 50 | 100;
@@ -73,77 +73,82 @@ const Pagination = ({
 	};
 
 	return (
-		<nav
-			className={cx('rcx-box rcx-box--full rcx-pagination', divider && 'rcx-pagination--divider', className)}
+		<Box
+			className={['rcx-pagination', divider && 'rcx-pagination--divider', className]}
 			aria-label='Pagination Navigation'
 			{...props}
+			is='nav'
 		>
 			{hasItemsPerPageSelection && (
-				<div className='rcx-pagination__left'>
-					<span className='rcx-pagination__label' id={itemsPerPageLabelId}>
+				<Box className='rcx-pagination__left'>
+					<Box is='span' className='rcx-pagination__label' id={itemsPerPageLabelId}>
 						{itemsPerPageLabel(renderingContext)}
-					</span>
-					<ol className='rcx-box rcx-box--full rcx-pagination__list' aria-labelledby={itemsPerPageLabelId}>
+					</Box>
+					<Box is='ol' className='rcx-pagination__list' aria-labelledby={itemsPerPageLabelId}>
 						{itemsPerPageOptions.map((itemsPerPageOption) => (
-							<li key={itemsPerPageOption} className='rcx-pagination__list-item'>
-								<button
-									className='rcx-box rcx-box--full rcx-pagination__link'
+							<Box is='li' key={itemsPerPageOption} className='rcx-pagination__list-item'>
+								<Box
+									is='button'
+									className='rcx-pagination__link'
 									tabIndex={itemsPerPage === itemsPerPageOption ? -1 : 0}
 									disabled={itemsPerPage === itemsPerPageOption}
 									aria-label={`Show ${itemsPerPageOption} items per page`}
 									onClick={handleSetItemsPerPageLinkClick(itemsPerPageOption)}
 								>
 									{itemsPerPageOption}
-								</button>
-							</li>
+								</Box>
+							</Box>
 						))}
-					</ol>
-				</div>
+					</Box>
+				</Box>
 			)}
-			<div className='rcx-pagination__right'>
-				<span className='rcx-pagination__label' id={paginationResultLabelId}>
+			<Box className='rcx-pagination__right'>
+				<Box is='span' className='rcx-pagination__label' id={paginationResultLabelId}>
 					{showingResultsLabel(renderingContext)}
-				</span>
-				<ol className='rcx-box rcx-box--full rcx-pagination__list' aria-labelledby={paginationResultLabelId}>
-					<li className='rcx-pagination__list-item'>
-						<button
-							className='rcx-box rcx-box--full rcx-pagination__back'
+				</Box>
+				<Box is='ol' className='rcx-pagination__list' aria-labelledby={paginationResultLabelId}>
+					<Box is='li' className='rcx-pagination__list-item'>
+						<Box
+							is='button'
+							className='rcx-pagination__back'
 							disabled={currentPage === 0}
 							aria-label='Previous page'
 							onClick={handleSetPageLinkClick(currentPage - 1)}
 						>
 							<Chevron left size='x16' />
-						</button>
-					</li>
+						</Box>
+					</Box>
 					{displayedPages.map((page, i) => (
-						<li key={i} className='rcx-pagination__list-item'>
+						<Box is='li' key={i} className='rcx-pagination__list-item'>
 							{page === '⋯' ? (
 								'⋯'
 							) : (
-								<button
-									className='rcx-box rcx-box--full rcx-pagination__link'
+								<Box
+									is='button'
+									className='rcx-pagination__link'
 									disabled={currentPage === page}
 									aria-label={`Page ${Number(page) + 1}`}
 									onClick={handleSetPageLinkClick(Number(page))}
 								>
 									{Number(page) + 1}
-								</button>
+								</Box>
 							)}
-						</li>
+						</Box>
 					))}
-					<li className='rcx-pagination__list-item'>
-						<button
-							className='rcx-box rcx-box--full rcx-pagination__forward'
+					<Box is='li' className='rcx-pagination__list-item'>
+						<Box
+							is='button'
+							className='rcx-pagination__forward'
 							disabled={currentPage === pages - 1}
 							aria-label='Next page'
 							onClick={handleSetPageLinkClick(currentPage + 1)}
 						>
 							<Chevron right size='x16' />
-						</button>
-					</li>
-				</ol>
-			</div>
-		</nav>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
 	);
 };
 

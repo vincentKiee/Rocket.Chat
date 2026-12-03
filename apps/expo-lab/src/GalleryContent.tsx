@@ -70,6 +70,16 @@ import {
 	CardRow,
 	CardTitle,
 	Stack,
+	FramedIcon,
+	Label,
+	Modal,
+	Option,
+	Pagination,
+	Slider,
+	Text,
+	Tile,
+	ToastBar,
+	Tooltip,
 } from '@rocket.chat/fuselage';
 
 import { parse, type Root } from '@rocket.chat/message-parser';
@@ -222,12 +232,13 @@ const markupSamples = [
 
 
 const sharingPlan: { status: string; label: string; detail: string }[] = [
-	{ status: '✅', label: 'Fuselage 80%', detail: '7 native twins, 18 Tamagui, 23 Box-path, 20 web-only' },
+	{ status: '✅', label: 'Fuselage 87%', detail: '10 native twins, 18 Tamagui, 31 Box-path, 9 web-only' },
 	{ status: '✅', label: 'UiKit 100%', detail: 'NativeSurfaceRenderer: 55 methods — every block/element type. Server-dependent (video_conf, server selects) render as placeholders' },
 	{ status: '✅', label: 'Gazzodown 95%', detail: 'Markup.native.tsx + InlineElements; bold/italic/links/code/headings/lists/mentions/emoji/spoiler/tables/inline images. Only KaTeX missing' },
 	{ status: '✅', label: 'Box.native.tsx', detail: 'View/Text/Pressable/TextInput/Image + a(Linking)/code(mono)/img(RN Image)' },
 	{ status: '✅', label: 'CheckBox/ToggleSwitch/InputBox', detail: '.native.tsx twins with tokens and a11y' },
-	{ status: '🔒', label: 'Modal, Select, Menu, Tooltip', detail: 'Need DOM alternatives (portal, focus trap, positioning)' },
+	{ status: '✅', label: 'Modal/Slider/ToastBar .native.tsx', detail: 'RN Modal, tap-to-set slider, toast with variants' },
+	{ status: '🔒', label: 'Select, Menu, Popover (9 left)', detail: 'Need RN overlay/positioning system (react-aria portals)' },
 	{ status: '✅', label: 'UiKit: Video/Carousel/TaskCard/VideoConf', detail: 'All done — native implementations in src/native/blocks/' },
 	{ status: '✅', label: 'Gazzodown: Tables + Inline images', detail: 'Real table rendering + RN Image. Only KaTeX still missing (needs native math renderer)' },
 ];
@@ -260,6 +271,8 @@ export function Content() {
 	const [toggled, setToggled] = useState(true);
 	const [radio, setRadio] = useState(0);
 	const [tab, setTab] = useState(0);
+	const [slider, setSlider] = useState(50);
+	const [modalOpen, setModalOpen] = useState(false);
 
 	return (
 		<>
@@ -676,6 +689,66 @@ export function Content() {
 					<Tag>Row 2</Tag>
 					<Tag>Row 3</Tag>
 				</Stack>
+			</Cell>
+			<Cell name='Label'>
+				<Label>Username</Label>
+				<Label required>Email</Label>
+				<Label disabled>Disabled field</Label>
+			</Cell>
+			<Cell name='Option'>
+				<Option label='General' icon='hash' />
+				<Option label='Selected' icon='check' selected />
+				<Option label='With badge' icon='bell' badge={<Badge variant='danger'>3</Badge>} />
+			</Cell>
+			<Cell name='FramedIcon'>
+				<FramedIcon icon='bell' info />
+				<FramedIcon icon='check' success />
+				<FramedIcon icon='warning' warning />
+				<FramedIcon icon='circle-cross' danger />
+				<FramedIcon icon='info-circled' neutral />
+			</Cell>
+			<Cell name='Tile'>
+				<Tile>
+					<RNText>Default tile (elevation 1)</RNText>
+				</Tile>
+				<Tile elevation='2'>
+					<RNText>Elevated tile</RNText>
+				</Tile>
+			</Cell>
+			<Cell name='Tooltip'>
+				<Tooltip placement='top-start'>This is a tooltip</Tooltip>
+			</Cell>
+			<Cell name='Text heading / paragraph'>
+				<Text is='h3'>Heading 3</Text>
+				<Text is='p'>Paragraph of body text renders through Box.</Text>
+				<Text is='span' fontScale='micro'>Micro text</Text>
+			</Cell>
+			<Cell name='Pagination'>
+				<Pagination count={200} current={0} itemsPerPage={25} onSetCurrent={() => undefined} onSetItemsPerPage={() => undefined} />
+			</Cell>
+			<Cell name={`Slider (${slider})`}>
+				<Slider value={slider} onChange={setSlider} minValue={0} maxValue={100} />
+			</Cell>
+			<Cell name='ToastBar'>
+				<ToastBar>Upload complete</ToastBar>
+				<ToastBar variant='success'>Saved successfully</ToastBar>
+				<ToastBar variant='error' onClose={() => undefined}>Something failed</ToastBar>
+			</Cell>
+			<Cell name='Modal'>
+				<Button variant='primary' onPress={() => setModalOpen(true)}>Open Modal</Button>
+				<Modal open={modalOpen} onClose={() => setModalOpen(false)}>
+					<Modal.Header>
+						<Modal.Title>Sample Modal</Modal.Title>
+						<Modal.Close onPress={() => setModalOpen(false)} />
+					</Modal.Header>
+					<Modal.Content>
+						<RNText>Modal content renders via RN Modal component.</RNText>
+					</Modal.Content>
+					<Modal.Footer>
+						<Button variant='secondary' onPress={() => setModalOpen(false)}>Cancel</Button>
+						<Button variant='primary' onPress={() => setModalOpen(false)}>Confirm</Button>
+					</Modal.Footer>
+				</Modal>
 			</Cell>
 		</>
 	);

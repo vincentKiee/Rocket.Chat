@@ -1,9 +1,9 @@
-import { createElement, type HTMLAttributes, type LabelHTMLAttributes, type TimeHTMLAttributes } from 'react';
+import { type HTMLAttributes, type LabelHTMLAttributes, type TimeHTMLAttributes } from 'react';
 
 import type { statusColors, textIconColors } from '../../Theme';
-import { cx, cxx } from '../../helpers/composeClassNames';
-import { resolveTextHost } from '../../helpers/resolveHost';
+import { cxx } from '../../helpers/composeClassNames';
 import type { ElementProps } from '../../types/ElementProps';
+import { Box } from '../Box';
 
 type FontColor<T> = T extends `font-${infer Color}` ? Color : never;
 
@@ -54,10 +54,7 @@ export const textClassName = ({ fontScale, color, truncate }: Pick<TextProps, 'f
  * Text set in one of the design system's font scales and text colours.
  */
 function Text({ is = 'div', fontScale, color, truncate, className, ...props }: TextProps) {
-	return createElement(resolveTextHost(is), {
-		className: cx(textClassName({ fontScale, color, truncate }), className),
-		...props,
-	});
+	return <Box is={is} className={[textClassName({ fontScale, color, truncate }), className]} {...props} />;
 }
 
 export default Text;
